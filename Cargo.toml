@@ -1,5 +1,5 @@
 [package]
-name = "safetenferro"
+name = "antiferro-safetensors"
 edition = "2024"
 
 [dependencies]
