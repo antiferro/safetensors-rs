@@ -1,2 +1,4 @@
 Cargo.lock
 target
+tests/.venv
+tests/tensors.safetensors

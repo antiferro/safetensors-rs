@@ -219,8 +219,13 @@ mod tests {
     #[test]
     fn test_load_safetensors_permuted() -> Result<(), Box<dyn Error>> {
         let tensors = {
-            let out_dir = env!("OUT_DIR");
+            let out_dir = Path::new("tests");
             let path = PathBuf::from(&out_dir).join("tensors.safetensors");
+            if !path.try_exists().unwrap() {
+                // If file `tests/tensors.safetensors` doesn’t exist, don’t run the test.
+                // To run the test, first generate the test oracle with `tests/generate.py`.
+                return Ok(());
+            }
             load_safetensors_permuted(path)?
         };
 
